@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPERATION: UNKNOWN</title>
+    <link rel="stylesheet" href="CSS/style.css">    
+</head>
+
+<body>
+  
+  <!--ゲーム画面-->  
+  <main class="game">
+
+    <!--ゲーム画面メニュー-->
+    <nav class="game_nav">
+        <p class="nav_logo">OPERATION: UNKNOWN</p>
+
+        <ul>
+            <li>MULTIPLAYER</li>
+            <li>MISSIONS</li>
+            <li>OPERATOR</li>
+        </ul>
+
+        <p class="online_status">● ONLINE</p>
+    </nav>
+
+    <!--タイトル-->
+    <header class="game_header">
+        <p class="game_subtitle">SPECIAL MISSION</p>
+        <h1>OPERATION: UNKNOWN</h1>
+        <p class="game_text">ようこそ部隊長！</p>
+    </header>
+    
+    <!--画面切り替えエリア-->
+    <div class="screen_container">
+
+        <!--MISSION PROGRESS-->
+        <div id="mission_progress">
+            <p>MISSION PROGRESS</p>
+
+            <div class="progress_bar">
+                <div id="progress_fill"></div>
+            </div> 
+
+            <p id="progress_text">0%</p>
+            <p id="complete_message">MISSION COMPLETE</p>
+        </div>
+
+        <!--SCREEN 01:START SCREEN-->
+        <!--ゲーム開始部分-->
+        <section class="start_screen">
+        
+            <div class="game_image">
+                <!--背景画面を挿入-->
+                <p>MISSION START</p>
+            </div>
+
+            <div class="start_content">
+                <h2>NEW QUEST AVAILABLE</h2>
+                <p>隊長...緊急の任務が発生しました。</p>
+                <p>今すぐ出撃を要請します！</p>
+
+                <button type="button" id="start_button">START GAME</button>
+                
+                <p id="mission_status">MISSION STANDBY!</p>
+            </div>
+
+        </section>
+
+
+
+        <!--SCREEN 02:MISSION 01-->
+        <!--ミッション情報-->
+        <section class="mission">
+            <p class="mission_label">CLASSIFIED MISSION / NO.001</p>
+
+            <h2>INCOMING TRANSMISSION</h2>
+
+            <p class="mission_text">
+                未確認の通信を受信しました。<br>
+                内容を確認するには、アクセスしてください。
+            </p>
+
+            <button type="button" id="access_button">ACCESS SYSTEM</button>
+
+            <div id="classified_info">
+                <h3>ACCESS GRANTED</h3>
+                <p>機密情報を取得しました。</p>
+                <p>次の任務を確認してください。</p>
+
+                <div id="next_mission">
+                    <p>NEW OBJECTIVE AVAILABLE</p>
+                    <h3>MISSION 02</h3>
+                    <p>未確認のターゲットを調査せよ。</p>
+                    <p>STATUS : AWAITING DEPLOYMENT</p>
+
+                    <button type="button" id="deploy_button">DEPLOY</button>
+
+                </div>    
+            </div>
+        </section>
+            
+        <section class="mission_02">
+            <div id="target_intel">
+                <p>TARGET INTEL</p>
+                <h3 class="target_name">UNKNOWN</h3>
+                <p>THREAT LEVEL : 26</p>
+                <p>対象の正体は不明。</p>
+                <p>高い戦闘力を持つ危険なターゲットと推測される。</p>
+                <p>IDENTITY:CLASSIFIED</p>
+
+                <div id="threat_warning">
+                    <h3>DANGER DETECTED</h3>
+                    <p>通常の敵とは異なる反応を検知。</p>
+                    <p class="warning_text">WARNING:EXTREME THREAT</p>
+
+                    <button type="button" id="analyze_button">ANALYZE TARGET</button>
+
+                </div>
+
+                <!--SYSTEM ERROR-->
+                <div id="system_error">
+                    <h3>SYSTEM ERROR</h3>
+                    <p>UNEXPECTED DATA DETECTED</p>
+                    <p>SIGNAL CORRUPTED...</p>
+                </div>
+            </div>
+        </section>
+
+        <!--SCREEN 04:ANALYSIS SCREEN-->
+        <section class="analysis_screen">
+            <div id="level_analysis">
+                <h3>LEVEL ANALYSIS</h3>
+                <p>OPERATOR:LEVEL <span id="analysis_player_level">12</span></p>
+                <p>HOSTILE:LEVEL <span id="analysis_enemy_level">26</span></p>
+                <p id="level_result">COMBAT DATA:ANALYSIS PENDING</p>
+
+                <button type="button" id="transmission_button">CONTINUE</button>
+
+            </div>
+        </section> 
+        
+
+        <!--SCREEN 05:TRANSMISSION SCREEN-->
+        <section class="transmission_screen">
+            <!--追加通信-->
+            <div id="next_transmission">
+                <h3>INCOMING TRANSMISSION</h3>
+                <p>未確認の通信を受信しました。</p>
+                <p>追加の情報を確認してください。</p>
+
+                <button type="button" id="decode_button">DECODE MESSAGE</button>
+
+                <div id="decoded_message">
+                    <h3>MESSAGE DECODED</h3>
+                    <p>対象の正体に関する情報を取得しました。</p>
+                    <p>しかし、データの一部が破損しています。</p>
+                    <p>IDENTITY:UNKNOWN</p>
+
+                    <button type="button" id="restore_button">RESTORE DATA</button>
+
+                </div> 
+            </div>
+        </section>
+
+        <!--SCREEN 06:RESTORED DATA SCREEN-->
+        <section class="restored_screen">
+            <div id="restored_data">
+                <h3>DATA RESTORED</h3>
+                <p>破損していたデータの復元に成功。</p>
+                <p>対象に関する新たな情報を確認してください。</p>
+                <p>CLASSIFIED:ACCESS RESTRICTED</p>
+
+                <p>PROFILE DATA:PARTIALLY RESTORED</p>
+                <p>対象は長期間にわたり戦場に参加。</p>
+                <p>多数の作戦を経験している模様。</p>
+
+                <button type="button" id="final_access_button">UNLOCK DATA</button>
+
+                <div id="final_intel">
+                                            
+                    <p>ADDITIONAL DATA FOUND</p>
+                    <h3>OPERATOR CONNECTION</h3>
+                    <p>対象とオペレーターの間に、過去の接触記録を確認。</p>
+                    <p>詳細データはロックされています。</p>
+                    
+                    <button type="button" id="secret_transmission_button">
+                        OPEN TRANSMISSION
+                    </button>
+                        
+                </div> 
+            </div>   
+        </section>
+
+        <!--SECRET MESSAGE SCREEN-->
+        <section class="secret_screen">
+            <h2>FINAL TRANSMISSION</h2>
+            <p>CLASSIFIED MESSAGE</p>
+
+            <div id="secret_report">
+                <p><span class="secret_char" data-secret="た">タ</span>ーゲっトの制圧を確に<span class="secret_char" data-secret="ん">ん</span>しマした。</p>
+                <p><span class="secret_char" data-secret="じ">じ</span>ゅう<span class="secret_char" data-secret="ょう">要</span>な任務を遂行。</p>
+                <p> 部隊長の指揮のおかげでありマす。</p>
+                <p><span class="secret_char" data-secret="び">ビ</span>ークルによる包い網も突破済み。<span class="secret_char" data-secret="お">お</span>疲れサまでした。</p>
+                <p>勝利ヲ収<span class="secret_char" data-secret="め">め</span>た英ゆうの帰還を全軍ガ心待ちにしテおります。</p>
+                <p><span class="secret_char" data-secret="で">で</span>は、これより撤しゅうを開始します。</p>
+                <p>貴官<span class="secret_char" data-secret="と">と</span>共に戦えたコとに感謝します。</p>
+                <p>いじょ<span class="secret_char" data-secret="う">う</span>、司令部よりサい終報告。通シン終了、アウト。</p>
+
+                <div id="final_message"></div>
+
+            </div>
+
+            <button type="button" id="decrypt_button">
+                DECRYPT MESSAGE
+            </button>
+
+        </section>
+
+        <!--OPERATOR REWARD SCREEN-->
+        <section class="reward_screen">
+
+            <h2>OPERATOR REWARD</h2>
+            <p>SPECIAL ACHIEVEMENT UNLOCKED</p>
+
+            <div id="operator_title">
+                <p>TITLE UNLOCKED</p>
+                <h3>本日の主役</h3>
+                <p>LEGENDARY OPERATOR</p>
+            </div>
+
+        </section>
+        
+        
+    </div>
+
+
+    <!--プレイヤー、敵の情報-->
+    <section class="status">
+
+        <!--プレイヤー情報-->
+        <div class="status_box">
+            <p class="status_label">OPERATOR</p>
+            <h2>PLAYER</h2>
+            <p class="status_level">LEVEL <span id="player_level">12</span></p>
+        </div>
+
+        <!--敵情報-->
+        <div class="status_box">
+            <p class="status_label">HOSTILE TARGET</p>
+            <h2>ENEMY</h2>
+            <p class="status_level">LEVEL <span id="enemy_level">26</span></p>
+        </div>
+
+    </section>
+
+
+
+    <footer class="game_footer">
+        <p>© Alice In Call Of Duty PROJECT</p>
+    </footer>
+
+  </main>
+  
+  <script src="JS/script.js"></script>
+    
+</body>
+</html>
